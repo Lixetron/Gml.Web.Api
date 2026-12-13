@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # иначе checkout оставляет свой extraheader с GITHUB_TOKEN и перебивает SYNC_TOKEN
+          persist-credentials: false
 
       - name: Configure git
         env:
