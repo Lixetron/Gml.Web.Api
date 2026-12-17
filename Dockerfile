@@ -19,7 +19,7 @@ COPY ["src/gml-core/src/Gml.Interfaces/Gml.Interfaces.csproj", "src/gml-core/src
 RUN dotnet restore "src/Gml.Web.Api/Gml.Web.Api.csproj"
 COPY . .
 WORKDIR "/src/src/Gml.Web.Api"
-RUN dotnet build "./Gml.Web.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./Gml.Web.Api.csproj" -c $BUILD_CONFIGURATION
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
